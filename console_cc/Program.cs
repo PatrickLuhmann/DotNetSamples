@@ -1,6 +1,34 @@
 ﻿using ConsoleCC;
+using Microsoft.Extensions.Configuration;
 
 Console.WriteLine("Welcome to .NET Samples!");
+
+// Get the environment variable that should control what we are.
+// .NET supported values:
+// - Production
+// - Development
+// - Staging
+// We can also define our own values.
+// This is set in launchSettings.json, based on the profile used.
+// - The first profile with '"commandName": "Project"' is used by default.
+// - A profile can be selected: dotnet run -lp "prod"
+// - Note this file is *not* used outside of `dotnet run`, Visual Studio, or IIS Express.
+var envName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT");
+envName ??= "Production"; // if not present then we are in production environment
+Console.WriteLine($"$DOTNET_ENVIRONMENT: {envName}");
+
+// Tell the Configuration about our settings files.
+// Order here is important: subsequent files overwrite values from prior files.
+// The ENV file is optional because only Development uses one.
+var builder = new ConfigurationBuilder()
+		.AddJsonFile("appsettings.json")
+		.AddJsonFile($"appsettings.{envName}.json", optional: true)
+	;
+var config = builder.Build();
+//var sectionMyAppSettings = config.GetSection("MyAppSettings");
+var titleStr = config.GetSection("MyAppSettings")["Title"];
+Console.WriteLine(titleStr is null ? "WARNING: No value given for Title." : $"config::Title: {titleStr}");
+
 
 // 'args' is already populated for us.
 foreach (var arg in args)

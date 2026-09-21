@@ -16,8 +16,12 @@ public class BookKlubKornerSample : IConsoleSample
 		// Use my local factory type because the design-time version
 		// doesn't implement the correct interface.
 		// TODO: Also use a service for this.
+
+		// TODO: Is there a better way to do this?
+		var dbPath = "/tmp/NerdyNeutrino/bkk-sample.db";
+
 		var optBuilder = new DbContextOptionsBuilder<BookKlubKornerContext>();
-		optBuilder.UseSqlite("Data Source=bkk-sample.db");
+		optBuilder.UseSqlite($"Data Source={dbPath}");
 		var factory = new MyDbContextFactory(optBuilder.Options);
 		var efRepo = new EntityFrameworkCoreBookKlubKornerRepo(factory);
 		var bkkService = new DesignTimeBookKlubKornerService(efRepo);
