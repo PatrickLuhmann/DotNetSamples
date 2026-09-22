@@ -1,12 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\BookKlubKorner\BookKlubKorner.Domain\BookKlubKorner.Domain.csproj" />
     <ProjectReference Include="..\BookKlubKorner\BookKlubKorner.Model\BookKlubKorner.Model.csproj" />
@@ -14,7 +13,6 @@
     <ProjectReference Include="..\BookKlubKorner\BookKlubKorner.Repository\BookKlubKorner.Repository.csproj" />
     <ProjectReference Include="..\TaxTools\TaxTools\TaxTools.csproj" />
   </ItemGroup>
-
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.11" />
     <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter" Version="10.0.11" />
@@ -26,11 +24,9 @@
     </PackageReference>
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
   </ItemGroup>
-
   <ItemGroup>
     <None Remove="BookKlubKornerSqlite.db-wal" />
     <None Remove="BookKlubKornerSqlite.db-shm" />
     <None Remove="BookKlubKornerSqlite.db" />
   </ItemGroup>
-
 </Project>
