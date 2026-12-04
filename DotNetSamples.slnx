@@ -10,6 +10,7 @@
     <Project Path="TaxTools/TaxTools.Tests/TaxTools.Tests.csproj" />
     <Project Path="TaxTools/TaxTools/TaxTools.csproj" />
   </Folder>
+  <Project Path="AvaloniaUiTechniques/AvaloniaUiTechniques.csproj" />
   <Project Path="blazor_cc/blazor_cc.csproj" />
   <Project Path="console_cc/console_cc.csproj" />
   <Project Path="Nutrition/Nutrition.csproj" />
