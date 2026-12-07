@@ -1,15 +1,35 @@
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="AvaloniaUiTechniques.App"
-             xmlns:local="using:AvaloniaUiTechniques"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 x:Class="AvaloniaUiTechniques.App"
+			 xmlns:local="using:AvaloniaUiTechniques"
+			 RequestedThemeVariant="Default">
+	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
-    <Application.DataTemplates>
-        <local:ViewLocator />
-    </Application.DataTemplates>
+	<Application.DataTemplates>
+		<local:ViewLocator />
+	</Application.DataTemplates>
 
-    <Application.Styles>
-        <Fluent2Theme />
-    </Application.Styles>
+	<Application.Styles>
+		<!-- Do not touch this <== so speaketh an Avalonia tutorial -->
+		<Fluent2Theme />
+
+		<!-- The following are for the To Do List sample; should they be somewhere else? -->
+		<!-- My header style -->
+		<Style Selector="TextBlock.h1">
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="FontSize" Value="15"/>
+			<Setter Property="Margin" Value="5"/>
+			<Setter Property="Foreground" Value="Green"/>
+		</Style>
+
+		<!-- My checkbox style -->
+		<Style Selector="CheckBox">
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		</Style>
+		<!-- :pointerover is a pseduoclass -->
+		<Style Selector="CheckBox:pointerover /template/ Grid#RootGrid">
+			<!-- SystemAccentColor comes from Fluent 2??? From Microsoft???-->
+			<Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+		</Style>
+	</Application.Styles>
 </Application>
