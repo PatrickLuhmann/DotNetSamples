@@ -15,6 +15,8 @@ public partial class MainViewModel : ViewModelBase
 	public TemperatureConverterViewModel TempControlSample { get; set; }
 
 	// To Do List sample
+	public ToDoListViewModel ToDoListSample { get; set; }
+
 	public ObservableCollection<ToDoItemViewModel> ToDoItems { get; } = new ObservableCollection<ToDoItemViewModel>();
 
 	[ObservableProperty]
@@ -26,7 +28,7 @@ public partial class MainViewModel : ViewModelBase
 	[RelayCommand(CanExecute = nameof(CanAddItem))]
 	private void AddItem()
 	{
-		ToDoItems.Add(new ToDoItemViewModel() {Content = NewItemContent});
+		ToDoItems.Add(new ToDoItemViewModel() { Content = NewItemContent });
 		NewItemContent = null;
 	}
 
@@ -39,5 +41,6 @@ public partial class MainViewModel : ViewModelBase
 	public MainViewModel()
 	{
 		TempControlSample = new();
+		ToDoListSample = new();
 	}
 }

@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="using:AvaloniaUiTechniques.ViewModels"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+			 x:Class="AvaloniaUiTechniques.Views.ToDoListView"
+			 x:Name="ToDoListUserControl"
+			 x:DataType="vm:ToDoListViewModel">
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:ToDoListViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<!-- My header style -->
+		<Style Selector="TextBlock.h1">
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="FontSize" Value="15"/>
+			<Setter Property="Margin" Value="5"/>
+			<Setter Property="Foreground" Value="Red"/>
+		</Style>
+
+		<!-- My checkbox style -->
+		<Style Selector="CheckBox">
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		</Style>
+		<!-- :pointerover is a pseduoclass -->
+		<Style Selector="CheckBox:pointerover /template/ Grid#RootGrid">
+			<!-- SystemAccentColor comes from Fluent 2??? From Microsoft???-->
+			<Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+		</Style>
+	</UserControl.Styles>
+	<Grid RowDefinitions="Auto, Auto, *, Auto">
+		<Border Grid.Row="0" Margin="5" CornerRadius="10" Background="LightBlue">
+			<TextBlock Margin="5" FontSize="24" HorizontalAlignment="Center" Text="{Binding Greeting}"/>
+		</Border>
+		<TextBlock Grid.Row="1" Classes="h1" Text="My ToDo List"/>
+		<ScrollViewer Grid.Row="2">
+			<ItemsControl ItemsSource="{Binding ToDoItems}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate DataType="vm:ToDoItemViewModel">
+						<Grid ColumnDefinitions="*, Auto, Auto, Auto">
+							<CheckBox Content="{Binding Content}"
+									  IsChecked="{Binding IsChecked}"/>
+							<!-- Source via ancestor -->
+							<Button Command="{Binding $parent[ScrollViewer].DataContext.RemoveItemCommand}"
+									CommandParameter="{Binding}"
+									Grid.Column="1">Adios!</Button>
+							<!-- Source via "named element" -->
+							<Button Command="{Binding #ToDoListUserControl.DataContext.RemoveItemCommand}"
+									CommandParameter="{Binding}"
+									Grid.Column="2">Delete</Button>
+							<!-- Source via ElementName (WPF) -->
+							<Button Command="{Binding DataContext.RemoveItemCommand, ElementName=ToDoListUserControl}"
+									CommandParameter="{Binding}"
+									Grid.Column="3">Begone!</Button>
+						</Grid>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+		<TextBox Grid.Row="3"
+				 Text="{Binding NewItemContent}"
+				 PlaceholderText="Add a new item">
+			<TextBox.InnerRightContent>
+				<!-- I am using an image instead of the SVG path the tutorial uses. -->
+				<Button Command="{Binding AddItemCommand}">
+					<StackPanel Orientation="Horizontal">
+						<Image Width="16" Margin="0,0,5,0" Source="avares:/Assets/avalonia-logo.ico"/>
+						<TextBlock Text="Add" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+			</TextBox.InnerRightContent>
+			<TextBox.KeyBindings>
+				<KeyBinding Command="{Binding AddItemCommand}" Gesture="Enter"/>
+			</TextBox.KeyBindings>
+		</TextBox>
+	</Grid>
+</UserControl>

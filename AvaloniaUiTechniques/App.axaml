@@ -13,23 +13,5 @@
 		<!-- Do not touch this <== so speaketh an Avalonia tutorial -->
 		<Fluent2Theme />
 
-		<!-- The following are for the To Do List sample; should they be somewhere else? -->
-		<!-- My header style -->
-		<Style Selector="TextBlock.h1">
-			<Setter Property="FontWeight" Value="Bold"/>
-			<Setter Property="FontSize" Value="15"/>
-			<Setter Property="Margin" Value="5"/>
-			<Setter Property="Foreground" Value="Green"/>
-		</Style>
-
-		<!-- My checkbox style -->
-		<Style Selector="CheckBox">
-			<Setter Property="HorizontalAlignment" Value="Stretch"/>
-		</Style>
-		<!-- :pointerover is a pseduoclass -->
-		<Style Selector="CheckBox:pointerover /template/ Grid#RootGrid">
-			<!-- SystemAccentColor comes from Fluent 2??? From Microsoft???-->
-			<Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
-		</Style>
 	</Application.Styles>
 </Application>

@@ -22,40 +22,7 @@
 			<view:TemperatureConverterView DataContext="{Binding TempControlSample}" />
 		</TabItem>
 		<TabItem Header="To Do List">
-			<Grid RowDefinitions="Auto, *, Auto" x:Name="Root">
-				<TextBlock Classes="h1" Text="My ToDo List"/>
-				<ScrollViewer Grid.Row="1">
-					<ItemsControl ItemsSource="{Binding ToDoItems}">
-						<ItemsControl.ItemTemplate>
-							<DataTemplate DataType="vm:ToDoItemViewModel">
-								<Grid ColumnDefinitions="*, Auto">
-									<CheckBox Content="{Binding Content}"
-											  IsChecked="{Binding IsChecked}"/>
-									<Button Command="{Binding #Root.((vm:MainViewModel)DataContext).RemoveItemCommand}"
-											CommandParameter="{Binding .}"
-											Grid.Column="1">Delete</Button>
-								</Grid>
-							</DataTemplate>
-						</ItemsControl.ItemTemplate>
-					</ItemsControl>
-				</ScrollViewer>
-				<TextBox Grid.Row="2"
-						 Text="{Binding NewItemContent}"
-						 PlaceholderText="Add a new item">
-					<TextBox.InnerRightContent>
-						<!-- I am using an image instead of the SVG path the tutorial uses. -->
-						<Button Command="{Binding AddItemCommand}">
-							<StackPanel Orientation="Horizontal">
-								<Image Width="16" Margin="0,0,5,0" Source="avares:/Assets/avalonia-logo.ico"/>
-								<TextBlock Text="Add" VerticalAlignment="Center"/>
-							</StackPanel>
-						</Button>
-					</TextBox.InnerRightContent>
-					<TextBox.KeyBindings>
-						<KeyBinding Command="{Binding AddItemCommand}" Gesture="Enter"/>
-					</TextBox.KeyBindings>
-				</TextBox>
-			</Grid>
+			<view:ToDoListView DataContext="{Binding ToDoListSample}" />
 		</TabItem>
 		<TabItem Header="Music Store">
 			<TextBlock>Under construction...</TextBlock>
