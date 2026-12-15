@@ -19,10 +19,10 @@
 
 	<TabControl Margin="5">
 		<TabItem Header="Temp Convert">
-			<view:TemperatureConverterView DataContext="{Binding TempControlSample}" />
+			<ContentControl x:Name="TempConvertControl"/>
 		</TabItem>
 		<TabItem Header="To Do List">
-			<view:ToDoListView DataContext="{Binding ToDoListSample}" />
+			<ContentControl x:Name="ToDoListControl"/>
 		</TabItem>
 		<TabItem Header="Music Store">
 			<TextBlock>Under construction...</TextBlock>

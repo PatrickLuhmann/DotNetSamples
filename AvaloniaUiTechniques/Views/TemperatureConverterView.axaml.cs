@@ -1,15 +1,18 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using AvaloniaUiTechniques.ViewModels;
 using System.Diagnostics;
 
 namespace AvaloniaUiTechniques.Views;
 
 public partial class TemperatureConverterView : UserControl
 {
-    public TemperatureConverterView()
-    {
-        InitializeComponent();
-    }
+	public TemperatureConverterView(TemperatureConverterViewModel vm)
+	{
+		InitializeComponent();
+
+		DataContext = vm;
+	}
 
 	private void Button_OnClick(object? sender, RoutedEventArgs e)
 	{
