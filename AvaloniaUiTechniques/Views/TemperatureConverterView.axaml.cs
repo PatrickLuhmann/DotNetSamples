@@ -7,6 +7,11 @@ namespace AvaloniaUiTechniques.Views;
 
 public partial class TemperatureConverterView : UserControl
 {
+	public TemperatureConverterView()
+	{
+		InitializeComponent();
+	}
+
 	public TemperatureConverterView(TemperatureConverterViewModel vm)
 	{
 		InitializeComponent();

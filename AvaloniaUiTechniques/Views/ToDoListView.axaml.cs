@@ -7,7 +7,12 @@ namespace AvaloniaUiTechniques.Views;
 
 public partial class ToDoListView : UserControl
 {
-	public ToDoListView(ToDoListViewModel vm)
+	public ToDoListView()
+	{
+		InitializeComponent();
+	}
+
+		public ToDoListView(ToDoListViewModel vm)
 	{
 		InitializeComponent();
 
